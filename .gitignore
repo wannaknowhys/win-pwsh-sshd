@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Local environment & runtime configs
+.env
+.env.*
+!.env.example
+config.json
+config.local.json
+*.local.json
+
+# Keys, certificates & authorized_keys
+keys/
+*.key
+*.pem
+*.pub
+*.ppk
+authorized_keys
+authorized_keys.*
+*_authorized_keys
+
+# Temporary files, test workspaces & logs
+temp/
+tmp/
+logs/
+*.log

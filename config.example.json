@@ -1,0 +1,22 @@
+{
+  "host": "127.0.0.1",
+  "port": 2222,
+  "pwshPath": "pwsh.exe",
+  "workspace": "./",
+  "hostKeys": [
+    "./keys/host_ed25519.key"
+  ],
+  "authorizedKeysFiles": [
+    "./keys/authorized_keys"
+  ],
+  "acceptEnv": [
+    "LANG",
+    "LC_*",
+    "TERM",
+    "COLORTERM",
+    "NO_COLOR",
+    "FORCE_COLOR"
+  ],
+  "execTimeoutMs": 0,
+  "logLevel": "info"
+}

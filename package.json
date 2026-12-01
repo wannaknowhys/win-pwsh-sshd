@@ -1,0 +1,28 @@
+{
+  "name": "win-pwsh-sshd",
+  "version": "0.1.0",
+  "description": "Lightweight async SSH2 server for Windows bridging pwsh exec, raw pipe shell, and SFTP with independent public-key auth.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "init-keys": "node src/init-keys.js",
+    "test:e2e": "node tests/e2e.test.js"
+  },
+  "keywords": [
+    "ssh",
+    "ssh2",
+    "sftp",
+    "windows",
+    "pwsh",
+    "powershell",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "ssh2": "^1.16.0"
+  }
+}
