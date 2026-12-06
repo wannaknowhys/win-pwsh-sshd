@@ -7,7 +7,7 @@ import { loadConfig } from './config.js';
 const { utils } = ssh2;
 
 /**
- * Generate an Ed25519 OpenSSH private key if the target file does not exist.
+ * Generate an ECDSA P-384 OpenSSH private key if the target file does not exist.
  * @param {string} keyPath
  * @returns {{ created: boolean, keyPath: string }}
  */
@@ -16,7 +16,7 @@ export function ensureHostKey(keyPath) {
     return { created: false, keyPath };
   }
   fs.mkdirSync(path.dirname(keyPath), { recursive: true });
-  const { private: privateKey } = utils.generateKeyPairSync('ed25519');
+  const { private: privateKey } = utils.generateKeyPairSync('ecdsa', { bits: 384 });
   fs.writeFileSync(keyPath, privateKey, { encoding: 'utf8', mode: 0o600 });
   return { created: true, keyPath };
 }
@@ -32,7 +32,7 @@ export function ensureAuthorizedKeysFile(authFilePath) {
   }
   fs.mkdirSync(path.dirname(authFilePath), { recursive: true });
   const template =
-    '# Add one OpenSSH public key per line (e.g. contents of ~/.ssh/id_ed25519.pub)\n';
+    '# Add one OpenSSH ECDSA P-384/P-521 public key per line (e.g. ssh-keygen -t ecdsa -b 384)\n';
   fs.writeFileSync(authFilePath, template, { encoding: 'utf8', mode: 0o600 });
   return { created: true, authFilePath };
 }

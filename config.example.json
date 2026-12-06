@@ -4,7 +4,7 @@
   "pwshPath": "pwsh.exe",
   "workspace": "./",
   "hostKeys": [
-    "./keys/host_ed25519.key"
+    "./keys/host_ecdsa_384.key"
   ],
   "authorizedKeysFiles": [
     "./keys/authorized_keys"

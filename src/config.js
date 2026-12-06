@@ -136,7 +136,7 @@ export function loadConfig(argv = process.argv.slice(2), env = process.env) {
   const hostKeysRaw =
     parseListEnv(env.SSH_HOST_KEYS) ??
     fileConfig.hostKeys ??
-    ['./keys/host_ed25519.key'];
+    ['./keys/host_ecdsa_384.key'];
   if (!Array.isArray(hostKeysRaw) || hostKeysRaw.length === 0) {
     throw new Error('hostKeys must be a non-empty array of file paths.');
   }

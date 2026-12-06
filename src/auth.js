@@ -5,13 +5,8 @@ import ssh2 from 'ssh2';
 const { utils } = ssh2;
 
 const KNOWN_KEY_TYPES = [
-  'ssh-ed25519',
-  'ssh-rsa',
-  'ecdsa-sha2-nistp256',
   'ecdsa-sha2-nistp384',
   'ecdsa-sha2-nistp521',
-  'sk-ssh-ed25519@openssh.com',
-  'sk-ecdsa-sha2-nistp256@openssh.com',
 ];
 
 /**
@@ -174,7 +169,7 @@ export function createAuthenticator(authorizedKeysFiles, logger) {
 
     const candidates = loadAllKeys();
     const clientPubBytes = ctx.key?.data;
-    if (!Buffer.isBuffer(clientPubBytes)) {
+    if (!Buffer.isBuffer(clientPubBytes) || !KNOWN_KEY_TYPES.includes(ctx.key?.algo)) {
       return ctx.reject(['publickey']);
     }
 

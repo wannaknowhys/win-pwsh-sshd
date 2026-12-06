@@ -9,6 +9,31 @@ import { attachSftpHandlers } from './sftp.js';
 
 const { Server } = ssh2;
 
+// Hardened algorithm policy: prefer ECDSA/ECDH P-384+, disable weak algorithms,
+// P-256 (nistp256), Curve25519/Ed25519, SHA-1/SHA-256 KEX/MAC, and legacy ciphers.
+export const HARDENED_ALGORITHMS = {
+  kex: [
+    'ecdh-sha2-nistp384',
+    'ecdh-sha2-nistp521',
+    'diffie-hellman-group16-sha512',
+    'diffie-hellman-group18-sha512',
+  ],
+  serverHostKey: [
+    'ecdsa-sha2-nistp384',
+    'ecdsa-sha2-nistp521',
+    'rsa-sha2-512',
+  ],
+  cipher: [
+    'aes256-gcm@openssh.com',
+    'aes256-ctr',
+  ],
+  hmac: [
+    'hmac-sha2-512-etm@openssh.com',
+    'hmac-sha2-512',
+  ],
+  compress: ['none'],
+};
+
 /**
  * Load and validate host private key buffers from configured paths.
  * @param {string[]} hostKeyPaths
@@ -36,7 +61,7 @@ export function createSshServer(config, logger) {
   const activeChildren = new Set();
   const activeClients = new Set();
 
-  const server = new Server({ hostKeys }, (client, info) => {
+  const server = new Server({ hostKeys, algorithms: HARDENED_ALGORITHMS }, (client, info) => {
     activeClients.add(client);
     const remoteAddress = info?.ip ?? 'unknown';
     logger.debug('Client TCP connected', { remoteAddress });

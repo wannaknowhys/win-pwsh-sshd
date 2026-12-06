@@ -92,16 +92,16 @@ describe('win-pwsh-sshd end-to-end tests', () => {
     await fs.mkdir(WORKSPACE_DIR, { recursive: true });
     await fs.mkdir(OUTSIDE_DIR, { recursive: true });
 
-    const hostKeyPath = path.join(TEMP_DIR, 'host_ed25519.key');
+    const hostKeyPath = path.join(TEMP_DIR, 'host_ecdsa_384.key');
     ensureHostKey(hostKeyPath);
 
-    const kp1 = generateKeyPairSync('ed25519');
-    const kp2 = generateKeyPairSync('ed25519');
-    const kpUnauth = generateKeyPairSync('ed25519');
+    const kp1 = generateKeyPairSync('ecdsa', { bits: 384 });
+    const kp2 = generateKeyPairSync('ecdsa', { bits: 384 });
+    const kpUnauth = generateKeyPairSync('ecdsa', { bits: 384 });
 
-    key1PrivPath = path.join(TEMP_DIR, 'client1_ed25519');
-    key2PrivPath = path.join(TEMP_DIR, 'client2_ed25519');
-    unauthPrivPath = path.join(TEMP_DIR, 'unauth_ed25519');
+    key1PrivPath = path.join(TEMP_DIR, 'client1_ecdsa384');
+    key2PrivPath = path.join(TEMP_DIR, 'client2_ecdsa384');
+    unauthPrivPath = path.join(TEMP_DIR, 'unauth_ecdsa384');
 
     await writePrivateKeyFile(key1PrivPath, kp1.private);
     await writePrivateKeyFile(key2PrivPath, kp2.private);
@@ -392,7 +392,7 @@ describe('win-pwsh-sshd end-to-end tests', () => {
   });
 
   test('execTimeoutMs terminates pwsh process tree with exit code 124', async () => {
-    const hostKeyPath = path.join(TEMP_DIR, 'host_ed25519.key');
+    const hostKeyPath = path.join(TEMP_DIR, 'host_ecdsa_384.key');
     const auth1Path = path.join(TEMP_DIR, 'authorized_keys_1');
     const timeoutConfig = {
       host: '127.0.0.1',
