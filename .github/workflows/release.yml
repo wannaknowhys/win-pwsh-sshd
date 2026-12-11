@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag name to package and release (e.g. v0.1.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine release tag
+        id: meta
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${{ github.ref_name }}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.tag }}
+
+      - name: Syntax check source files
+        shell: bash
+        run: |
+          for f in src/*.js; do
+            node --check "$f"
+          done
+
+      - name: Build release ZIP and SHA256
+        shell: bash
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          OUT_DIR="${RUNNER_TEMP}/release-assets"
+          STAGE_DIR="${RUNNER_TEMP}/stage"
+          mkdir -p "$OUT_DIR" "$STAGE_DIR"
+
+          cp -r src docs "$STAGE_DIR/"
+          cp init.cmd run.cmd run_uac.cmd package.json package-lock.json config.example.json .env.example README.md README.zh-CN.md "$STAGE_DIR/"
+
+          ZIP_NAME="win-pwsh-sshd-${TAG}.zip"
+          (cd "$STAGE_DIR" && zip -r "${OUT_DIR}/${ZIP_NAME}" .)
+          (cd "$OUT_DIR" && sha256sum "$ZIP_NAME" > hashes.sha256)
+
+          ls -lh "$OUT_DIR"
+          cat "${OUT_DIR}/hashes.sha256"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          OUT_DIR="${RUNNER_TEMP}/release-assets"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${OUT_DIR}/win-pwsh-sshd-${TAG}.zip" "${OUT_DIR}/hashes.sha256" --clobber
+          else
+            gh release create "$TAG" "${OUT_DIR}/win-pwsh-sshd-${TAG}.zip" "${OUT_DIR}/hashes.sha256" \
+              --title "win-pwsh-sshd ${TAG}" \
+              --generate-notes
+          fi
