@@ -1,6 +1,6 @@
 {
   "name": "win-pwsh-sshd",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lightweight async SSH2 server for Windows bridging pwsh exec, raw pipe shell, and SFTP with independent public-key auth.",
   "type": "module",
   "main": "src/server.js",
@@ -23,6 +23,6 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "ssh2": "^1.16.0"
+    "ssh2": "^2.0.0"
   }
 }

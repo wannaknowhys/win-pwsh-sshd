@@ -7,7 +7,7 @@ if errorlevel 1 (
 
 pushd "%~dp0"
 
-call npm start
+node src\server.js
 
 popd
 pause

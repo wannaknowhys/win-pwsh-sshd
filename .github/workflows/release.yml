@@ -29,7 +29,7 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.meta.outputs.tag }}
 
@@ -49,7 +49,7 @@ jobs:
           mkdir -p "$OUT_DIR" "$STAGE_DIR"
 
           cp -r src docs "$STAGE_DIR/"
-          cp init.cmd run.cmd run_uac.cmd package.json package-lock.json config.example.json .env.example README.md README.zh-CN.md "$STAGE_DIR/"
+          cp init.cmd run.cmd run_uac.cmd package.json config.example.json .env.example README.md README.zh-CN.md "$STAGE_DIR/"
 
           ZIP_NAME="win-pwsh-sshd-${TAG}.zip"
           (cd "$STAGE_DIR" && zip -r "${OUT_DIR}/${ZIP_NAME}" .)

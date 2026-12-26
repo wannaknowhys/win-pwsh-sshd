@@ -2,7 +2,7 @@
 pushd "%~dp0"
 
 if not exist "node_modules" (
-  call npm install
+  call npm install --no-package-lock
   if errorlevel 1 goto :fail
 )
 
@@ -11,7 +11,7 @@ if not exist "config.json" (
   if errorlevel 1 goto :fail
 )
 
-call npm run init-keys
+node src\init-keys.js
 
 :fail
 popd
